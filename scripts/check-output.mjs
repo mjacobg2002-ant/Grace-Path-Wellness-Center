@@ -2,7 +2,7 @@
  * Launch gate. Scans the built site (dist/client) and fails the build if:
  *  - any unfinished value would be published ("TODO:", the placeholder
  *    domain, a 555-01xx phone number, a made-up @gracepathwellness.com
- *    email), unless ALLOW_TODO=1 (for previews while facts are pending);
+ *    email) — reported as a warning; fails only with STRICT_TODO=1;
  *  - a page title is over 60 characters or a description over 155;
  *  - a page is missing its <h1>, or has more than one.
  * Text inside the JS bundles is also checked, because it renders after
@@ -12,7 +12,6 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const OUT = 'dist/client';
-const allowTodo = process.env.ALLOW_TODO === '1';
 
 const patterns = [
   { re: /TODO:[^"<\\]{0,60}/g, what: 'TODO value' },
@@ -60,12 +59,13 @@ if (hardErrors.length) {
 
 if (todoHits.size) {
   const list = [...todoHits].map(([k, v]) => `  ${k}\n      in ${[...v].slice(0, 4).join(', ')}${v.size > 4 ? ` +${v.size - 4} more` : ''}`).join('\n');
-  if (allowTodo) {
-    console.warn(`! ALLOW_TODO=1 — ${todoHits.size} unfinished value(s) present (fine for a preview, NOT for launch):\n${list}`);
-  } else {
-    console.error(`✗ Launch gate: ${todoHits.size} unfinished value(s) would be published. Fill them in src/content/site.ts, or set ALLOW_TODO=1 for a preview build.\n${list}`);
+  // The owner chose to publish with unfinished values: they are listed, not blocked.
+  // Set STRICT_TODO=1 to make them fail the build again.
+  if (process.env.STRICT_TODO === '1') {
+    console.error(`✗ STRICT_TODO=1 — ${todoHits.size} unfinished value(s) would be published. Fill them in src/content/site.ts.\n${list}`);
     process.exit(1);
   }
+  console.warn(`! ${todoHits.size} unfinished value(s) are published as "TODO" notes. Fill them in src/content/site.ts:\n${list}`);
 }
 if (hardErrors.length) process.exit(1);
 console.log('✓ check-output passed');

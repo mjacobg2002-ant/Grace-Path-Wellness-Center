@@ -30,6 +30,6 @@ jobs:
         run: npm run test:a11y
         env:
           CHROME_PATH: /usr/bin/google-chrome
-      # Launch gate: reports (without failing CI) how many facts are still TODO.
-      - name: Launch gate status
-        run: npm run build || echo "::warning::Launch gate not passed yet — fill the TODO values in src/content/site.ts before launch."
+      # Strict gate: reports (without failing CI) how many facts are still TODO.
+      - name: Unfinished facts
+        run: STRICT_TODO=1 npm run build || echo "::warning::Some facts are still TODO in src/content/site.ts."

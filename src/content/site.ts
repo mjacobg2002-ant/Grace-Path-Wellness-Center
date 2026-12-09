@@ -100,12 +100,12 @@ export const site = {
   fax: 'TODO: secure fax number',
   email: 'TODO: general email address',
   /** Office hours, human readable, one line per entry. */
-  hours: ['TODO: office hours, e.g. Monday–Friday, 9:00 a.m.–5:00 p.m.'],
+  hours: ['Monday–Friday, 8:00 a.m.–6:00 p.m.'],
   /**
    * Machine-readable hours for structured data. Leave empty until confirmed.
    * Example: [{ days: ['Monday','Tuesday'], opens: '09:00', closes: '17:00' }]
    */
-  openingHoursSpecification: [] as { days: string[]; opens: string; closes: string }[],
+  openingHoursSpecification: [{ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '18:00' }] as { days: string[]; opens: string; closes: string }[],
   /** How long until a clinician calls back after an inquiry. */
   callbackTime: 'about 2 business days',
 
@@ -116,8 +116,10 @@ export const site = {
     daysPerWeek: 3,
     hoursPerDay: 'about 3 hours',
     minHoursPerWeek: 9,
-    /** Exact program days and times. */
-    schedule: 'TODO: program days and times, e.g. Monday, Wednesday, Friday, 9:00 a.m.–12:00 p.m.',
+    /** Two groups (cohorts); each meets 3 days a week. Which 3 days is not published yet. */
+    cohorts: ['mornings, 9:00 a.m.–12:00 p.m.', 'afternoons, 2:00–5:00 p.m.'],
+    /** Program schedule, as shown on /iop. */
+    schedule: 'Two groups, each meeting 3 days a week: mornings, 9:00 a.m.–12:00 p.m., or afternoons, 2:00–5:00 p.m.',
     ageMinimum: 18,
     psychEvalWithinHours: 72,
   },

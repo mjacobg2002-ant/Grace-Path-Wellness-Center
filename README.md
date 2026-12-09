@@ -30,7 +30,7 @@ Built with React Router 7 (framework mode, **prerendered static HTML for every p
 
 ### TODO values and the launch gate
 
-Unknown facts are strings starting with `TODO:`. They show as highlighted notes in previews. **A normal `npm run build` fails** if any TODO, the placeholder domain, a 555 number, or an unconfirmed email would be published. For a preview deploy, set `ALLOW_TODO=1`.
+Unknown facts are strings starting with `TODO:`. They are published as highlighted "TODO" notes, and the build lists them as a warning. Set `STRICT_TODO=1` to make them fail the build.
 
 ## Commands
 

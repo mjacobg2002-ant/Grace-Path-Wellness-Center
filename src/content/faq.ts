@@ -24,7 +24,7 @@ export const faqItems: FaqItem[] = [
   },
   {
     q: 'How many hours a week is the program?',
-    a: `The program meets ${p.daysPerWeek} days a week for ${p.hoursPerDay} a day — at least ${p.minHoursPerWeek} hours of treatment each week. Program days and times: ${p.schedule}.`,
+    a: `The program meets ${p.daysPerWeek} days a week for ${p.hoursPerDay} a day — at least ${p.minHoursPerWeek} hours of treatment each week. You can join a morning group (${p.cohorts[0].replace('mornings, ', '')}) or an afternoon group (${p.cohorts[1].replace('afternoons, ', '')}); each meets ${p.daysPerWeek} days a week.`,
   },
   {
     q: 'How long does the program last?',
@@ -56,7 +56,7 @@ export const faqItems: FaqItem[] = [
   },
   {
     q: 'Can I keep working or going to school?',
-    a: `The program takes part of the day, ${p.daysPerWeek} days a week, so some people keep working or going to school, sometimes with changes to their schedule. Program days and times: ${p.schedule}. We can talk through your schedule during the screening call.`,
+    a: `The program takes part of the day, ${p.daysPerWeek} days a week, so some people keep working or going to school, sometimes with changes to their schedule. With a morning group (${p.cohorts[0].replace('mornings, ', '')}) and an afternoon group (${p.cohorts[1].replace('afternoons, ', '')}), there may be a time that fits around work or school. We can talk through your schedule during the screening call.`,
   },
   {
     q: "What if I'm in crisis?",
