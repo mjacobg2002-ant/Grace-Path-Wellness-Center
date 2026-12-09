@@ -20,7 +20,7 @@ const typographyExamples = [
       color: '#1F2A37',
       lineHeight: 1.1,
     },
-    sample: 'Structured Care for Lasting Change.',
+    sample: 'Adult mental health intensive outpatient care in Woodbridge, Virginia',
   },
   {
     tag: 'H1 — Page Title',
@@ -42,7 +42,7 @@ const typographyExamples = [
       color: '#1F2A37',
       lineHeight: 1.2,
     },
-    sample: 'Clinical Integrity at Every Stage',
+    sample: 'Structured care from a licensed clinical team',
   },
   {
     tag: 'H3 — Card Title',
@@ -53,7 +53,7 @@ const typographyExamples = [
       color: '#1F2A37',
       lineHeight: 1.3,
     },
-    sample: 'Outpatient Behavioral Health',
+    sample: 'Adult Mental Health IOP',
   },
   {
     tag: 'Eyebrow / Label',
@@ -61,11 +61,11 @@ const typographyExamples = [
       fontFamily: "'Inter', sans-serif",
       fontSize: '0.68rem',
       fontWeight: 500,
-      color: '#7C8C7A',
+      color: '#586856',
       letterSpacing: '0.14em',
       textTransform: 'uppercase' as const,
     },
-    sample: 'Clinical Programs',
+    sample: 'Our program',
   },
   {
     tag: 'Body — Standard',
@@ -77,7 +77,7 @@ const typographyExamples = [
       lineHeight: 1.85,
     },
     sample:
-      'Grace Path Wellness Center provides evidence-based intensive outpatient and outpatient behavioral health services to adults in Northern Virginia.',
+      'Grace Path Wellness Center offers an intensive outpatient program for adults whose mental health symptoms are getting in the way of daily life.',
   },
   {
     tag: 'Body — Small',
@@ -88,7 +88,7 @@ const typographyExamples = [
       color: '#5A6A78',
       lineHeight: 1.75,
     },
-    sample: 'All treatment information is protected under HIPAA and 42 CFR Part 2.',
+    sample: 'We protect your health information as required by HIPAA.',
   },
   {
     tag: 'Quote / Italic',
@@ -101,7 +101,7 @@ const typographyExamples = [
       lineHeight: 1.65,
     },
     sample:
-      '"Recovery is not a sentiment. It is a clinical outcome built through deliberate therapeutic work."',
+      '"You are a partner in your care, and your goals shape your plan."',
   },
 ];
 
@@ -114,7 +114,7 @@ const uiComponents = [
 export function StyleGuidePage() {
   return (
     <PageTransition>
-      <div style={{ paddingTop: '96px' }}>
+      <div style={{ paddingTop: '2rem' }}>
         {/* Header */}
         <section style={{ backgroundColor: '#1F2A37', padding: '5rem 2rem 4rem' }}>
           <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
@@ -123,7 +123,7 @@ export function StyleGuidePage() {
                 fontFamily: "'Inter', sans-serif",
                 fontSize: '0.68rem',
                 fontWeight: 500,
-                color: '#7C8C7A',
+                color: '#586856',
                 letterSpacing: '0.14em',
                 textTransform: 'uppercase',
                 marginBottom: '1rem',
@@ -169,7 +169,7 @@ export function StyleGuidePage() {
                   fontFamily: "'Inter', sans-serif",
                   fontSize: '0.68rem',
                   fontWeight: 500,
-                  color: '#7C8C7A',
+                  color: '#586856',
                   letterSpacing: '0.14em',
                   textTransform: 'uppercase',
                   marginBottom: '1rem',
@@ -245,7 +245,7 @@ export function StyleGuidePage() {
                         fontFamily: "'Inter', sans-serif",
                         fontSize: '0.72rem',
                         fontWeight: 300,
-                        color: '#7C8C7A',
+                        color: '#586856',
                       }}
                     >
                       {color.role}
@@ -266,7 +266,7 @@ export function StyleGuidePage() {
                   fontFamily: "'Inter', sans-serif",
                   fontSize: '0.68rem',
                   fontWeight: 500,
-                  color: '#7C8C7A',
+                  color: '#586856',
                   letterSpacing: '0.14em',
                   textTransform: 'uppercase',
                   marginBottom: '1rem',
@@ -286,7 +286,7 @@ export function StyleGuidePage() {
               </h2>
               <div style={{ marginTop: '1rem', display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
                 <div>
-                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', color: '#7C8C7A', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', color: '#586856', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                     Headlines
                   </span>
                   <p style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '0.95rem', color: '#1F2A37', marginTop: '2px' }}>
@@ -294,7 +294,7 @@ export function StyleGuidePage() {
                   </p>
                 </div>
                 <div>
-                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', color: '#7C8C7A', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.75rem', color: '#586856', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                     Body & UI
                   </span>
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.95rem', color: '#1F2A37', marginTop: '2px' }}>
@@ -326,7 +326,7 @@ export function StyleGuidePage() {
                         fontFamily: "'Inter', sans-serif",
                         fontSize: '0.68rem',
                         fontWeight: 500,
-                        color: '#7C8C7A',
+                        color: '#586856',
                         letterSpacing: '0.08em',
                         textTransform: 'uppercase',
                       }}
@@ -350,7 +350,7 @@ export function StyleGuidePage() {
                   fontFamily: "'Inter', sans-serif",
                   fontSize: '0.68rem',
                   fontWeight: 500,
-                  color: '#7C8C7A',
+                  color: '#586856',
                   letterSpacing: '0.14em',
                   textTransform: 'uppercase',
                   marginBottom: '1rem',
@@ -377,7 +377,7 @@ export function StyleGuidePage() {
                   fontFamily: "'Inter', sans-serif",
                   fontSize: '0.72rem',
                   fontWeight: 500,
-                  color: '#7C8C7A',
+                  color: '#586856',
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
                   marginBottom: '1.5rem',
@@ -456,7 +456,7 @@ export function StyleGuidePage() {
                     fontFamily: "'Inter', sans-serif",
                     fontSize: '0.68rem',
                     fontWeight: 500,
-                    color: '#7C8C7A',
+                    color: '#586856',
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',
                     marginRight: '1rem',
@@ -508,7 +508,7 @@ export function StyleGuidePage() {
                   fontFamily: "'Inter', sans-serif",
                   fontSize: '0.72rem',
                   fontWeight: 500,
-                  color: '#7C8C7A',
+                  color: '#586856',
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
                   marginBottom: '1.5rem',
@@ -543,7 +543,7 @@ export function StyleGuidePage() {
                         fontFamily: "'Inter', sans-serif",
                         fontSize: '0.65rem',
                         fontWeight: 500,
-                        color: '#7C8C7A',
+                        color: '#586856',
                         letterSpacing: '0.12em',
                         textTransform: 'uppercase',
                         marginBottom: '0.75rem',
@@ -589,7 +589,7 @@ export function StyleGuidePage() {
                   fontFamily: "'Inter', sans-serif",
                   fontSize: '0.68rem',
                   fontWeight: 500,
-                  color: '#7C8C7A',
+                  color: '#586856',
                   letterSpacing: '0.14em',
                   textTransform: 'uppercase',
                   marginBottom: '1rem',
@@ -626,7 +626,7 @@ export function StyleGuidePage() {
                     'Professional without being cold',
                     'Measured confidence',
                   ],
-                  color: '#7C8C7A',
+                  color: '#586856',
                 },
                 {
                   title: 'Avoid',

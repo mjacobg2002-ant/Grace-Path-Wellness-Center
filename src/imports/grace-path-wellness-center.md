@@ -1,3 +1,5 @@
+> **Superseded (2026-12-09).** This is an original design prompt kept for history. Its business facts and claims (addiction focus, insurers, licensing/accreditation, locations, statistics) are NOT accurate and must not be reused. The source of truth is `src/content/site.ts`; see `docs/AUDIT.md`.
+
 Grace Path Wellness Center – Elevated Outpatient Behavioral Health Website
 
 Prompt:

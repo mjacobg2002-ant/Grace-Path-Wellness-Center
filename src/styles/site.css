@@ -1,0 +1,321 @@
+/* Site-wide interaction, focus, motion and layout helpers.
+   Colors mirror src/app/theme.ts. */
+
+:root {
+  --ivory: #f6f3ef;
+  --cream: #ede9e3;
+  --navy: #1f2a37;
+  --navy-button: #2c3e50;
+  --sage: #7c8c7a;
+  --sage-text: #586856;
+  --sage-on-dark: #a8b5a6;
+  --sand: #d8cfc4;
+  --serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 140px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--navy);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Focus: always visible for keyboard users ─────────────────────────── */
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--ivory);
+}
+
+/* ── Skip link ────────────────────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--navy);
+  color: var(--ivory);
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Buttons & links ──────────────────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 15px 30px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  cursor: pointer;
+  text-align: center;
+}
+.btn-primary {
+  background: var(--navy);
+  color: var(--ivory);
+}
+.btn-primary:hover {
+  background: var(--navy-button);
+}
+.btn-light {
+  background: var(--ivory);
+  color: var(--navy);
+}
+.btn-light:hover {
+  background: var(--cream);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--navy);
+  border-color: var(--sand);
+}
+.btn-outline:hover {
+  border-color: var(--navy);
+}
+.btn-outline-light {
+  background: transparent;
+  color: var(--ivory);
+  border-color: rgba(246, 243, 239, 0.45);
+}
+.btn-outline-light:hover {
+  border-color: var(--ivory);
+}
+
+.text-link {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.text-link:hover {
+  color: var(--sage-text);
+}
+.on-dark .text-link,
+.text-link.on-dark {
+  color: var(--ivory);
+}
+.on-dark .text-link:hover {
+  color: var(--sage-on-dark);
+}
+
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--navy);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--navy);
+  padding-bottom: 2px;
+}
+.arrow-link:hover {
+  color: var(--sage-text);
+  border-color: var(--sage-text);
+}
+
+.nav-link {
+  color: var(--navy);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.nav-link:hover,
+.nav-link[aria-current='page'] {
+  color: var(--sage-text);
+}
+
+.footer-link {
+  color: #c8c0b8;
+  text-decoration: none;
+}
+.footer-link:hover {
+  color: var(--ivory);
+  text-decoration: underline;
+}
+
+.card {
+  transition: box-shadow 0.2s;
+}
+.card:hover {
+  box-shadow: 0 6px 28px rgba(31, 42, 55, 0.1) !important;
+}
+
+.menu-item:hover,
+.menu-item:focus-visible {
+  background-color: rgba(124, 140, 122, 0.12);
+}
+
+/* ── Form controls ────────────────────────────────────────────────────── */
+.field {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--sans);
+  font-size: 1rem;
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid #8f8a84;
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.field:focus {
+  border-color: var(--navy);
+  outline: 2px solid var(--navy);
+  outline-offset: 1px;
+}
+.field[aria-invalid='true'] {
+  border-color: #9b2c2c;
+}
+.field-error {
+  color: #9b2c2c;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+.honeypot {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ── Responsive helpers (replace Tailwind classes used before) ────────── */
+.desktop-only {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .desktop-only {
+    display: block;
+  }
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+/* ── Motion: reveal on scroll, fade between pages ─────────────────────────
+   Content is visible by default. JS adds .reveal-pending ONLY to elements
+   that are below the fold after hydration, and only when the visitor has
+   not asked for reduced motion. If JS fails, nothing is ever hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .page-fade {
+    animation: page-fade 0.4s ease-out;
+  }
+}
+@keyframes page-fade {
+  from {
+    opacity: 0.001;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Prose (legal pages, FAQ answers) ─────────────────────────────────── */
+.prose {
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #3d4e5e;
+  max-width: 72ch;
+}
+.prose h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.25;
+  margin: 2.75rem 0 0.75rem;
+}
+.prose h3 {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 1.75rem 0 0.5rem;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1rem;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4rem;
+}
+.prose li {
+  margin-bottom: 0.4rem;
+}
+.prose a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.todo-note {
+  background: #fff4d6;
+  border: 1px dashed #b7791f;
+  color: #5c3d00;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Links inside sentences must not rely on colour alone (WCAG 1.4.1). */
+p .footer-link,
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
