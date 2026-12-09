@@ -1,29 +1,17 @@
-import { createBrowserRouter } from 'react-router';
-import { Root } from './Root';
-import { HomePage } from './pages/HomePage';
-import { IOPPage } from './pages/IOPPage';
-import { OutpatientPage } from './pages/OutpatientPage';
-import { AdmissionsPage } from './pages/AdmissionsPage';
-import { ReferralPage } from './pages/ReferralPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { StyleGuidePage } from './pages/StyleGuidePage';
-import { PatientPortalPage } from './pages/PatientPortalPage';
+import { type RouteConfig, index, route } from '@react-router/dev/routes';
+import { pageRoutes } from '../content/routes.ts';
 
-export const router = createBrowserRouter([
-  {
-    path: '/',
-    Component: Root,
-    children: [
-      { index: true, Component: HomePage },
-      { path: 'iop', Component: IOPPage },
-      { path: 'outpatient', Component: OutpatientPage },
-      { path: 'admissions', Component: AdmissionsPage },
-      { path: 'referral', Component: ReferralPage },
-      { path: 'about', Component: AboutPage },
-      { path: 'contact', Component: ContactPage },
-      { path: 'style-guide', Component: StyleGuidePage },
-      { path: 'portal', Component: PatientPortalPage },
-    ],
-  },
-]);
+const isDev = process.env.NODE_ENV !== 'production';
+
+/**
+ * Generated from src/content/routes.ts. Dev-only routes (the style guide) are
+ * never part of a production build. /outpatient stays routed while
+ * showOutpatientPage is false only as a client-side redirect to /iop (the
+ * host also sends a 301, see vercel.json).
+ */
+export default [
+  ...pageRoutes
+    .filter((r) => isDev || !r.devOnly)
+    .map((r) => (r.path === '/' ? index(r.file) : route(r.path.slice(1), r.file))),
+  route('*', 'routes/not-found.tsx'),
+] satisfies RouteConfig;
