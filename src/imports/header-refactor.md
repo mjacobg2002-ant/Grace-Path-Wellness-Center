@@ -1,3 +1,5 @@
+> **Superseded (2026-12-09).** This is an original design prompt kept for history. Its business facts and claims (addiction focus, insurers, licensing/accreditation, locations, statistics) are NOT accurate and must not be reused. The source of truth is `src/content/site.ts`; see `docs/AUDIT.md`.
+
 The header is currently duplicated.
 
 There are two header layouts stacked vertically:

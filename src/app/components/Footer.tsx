@@ -1,229 +1,114 @@
 import { Link } from 'react-router';
-import { Phone, Mail, MapPin, Shield } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { site } from '../../content/site.ts';
+import { addressLine1, addressLine2, licenseFooterLine, portalReady } from '../../content/status.ts';
+import { color, font } from '../theme';
+import { CrisisResources } from './Crisis';
+import { EmailLink, PhoneLink } from './ContactInfo';
+import { Fact } from './ui';
+
+function Column({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <h2 style={{ fontFamily: font.sans, fontSize: '0.75rem', fontWeight: 600, color: color.sageOnDark, letterSpacing: '0.12em', textTransform: 'uppercase', margin: '0 0 1.25rem' }}>
+        {title}
+      </h2>
+      {children}
+    </div>
+  );
+}
+
+function LinkList({ links }: { links: { label: string; href: string }[] }) {
+  return (
+    <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      {links.map((l) => (
+        <li key={l.href}>
+          <Link to={l.href} className="footer-link" style={{ fontFamily: font.sans, fontSize: '0.9rem' }}>
+            {l.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function Footer() {
+  const programLinks = [
+    { label: 'Intensive Outpatient Program', href: '/iop' },
+    ...(site.showOutpatientPage ? [{ label: 'Outpatient Services', href: '/outpatient' }] : []),
+    { label: 'Admissions & Coverage', href: '/admissions' },
+    { label: 'Refer a Client', href: '/referral' },
+    { label: 'FAQ', href: '/faq' },
+  ];
+  const infoLinks = [
+    { label: 'About Us', href: '/about' },
+    { label: 'Contact & Directions', href: '/contact' },
+    ...(portalReady() ? [{ label: 'Client Portal', href: '/portal' }] : []),
+    { label: 'Notice of Privacy Practices', href: '/privacy-notice' },
+    { label: 'Your Rights as a Client', href: '/rights' },
+    { label: 'Nondiscrimination & Language Help', href: '/nondiscrimination' },
+    { label: 'Accessibility', href: '/accessibility' },
+    { label: 'Website Privacy Policy', href: '/website-privacy' },
+  ];
+  const small = { fontFamily: font.sans, fontSize: '0.85rem', color: color.footerMuted, lineHeight: 1.6, margin: 0 } as const;
+
   return (
-    <footer style={{ backgroundColor: '#2A2A2A', color: '#C8C0B8' }}>
-      {/* Main Footer */}
-      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '5rem 2rem 3rem' }}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '3rem',
-          }}
-        >
-          {/* Brand Column */}
-          <div style={{ gridColumn: 'span 1' }}>
-            <div
-              style={{
-                fontFamily: "'Cormorant Garamond', Georgia, serif",
-                fontSize: '1.25rem',
-                fontWeight: 500,
-                color: '#F6F3EF',
-                letterSpacing: '0.01em',
-                marginBottom: '6px',
-              }}
-            >
-              Grace Path Wellness Center
-            </div>
-            <div
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: '0.68rem',
-                fontWeight: 400,
-                color: '#7C8C7A',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                marginBottom: '1.5rem',
-              }}
-            >
-              Outpatient Behavioral Health
-            </div>
-            <p
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: '0.82rem',
-                lineHeight: 1.7,
-                color: '#9A9088',
-                maxWidth: '260px',
-              }}
-            >
-              Providing evidence-based outpatient and intensive outpatient behavioral health services
-              to adults in Fairfax County and Prince William County, Virginia.
+    <footer className="on-dark" style={{ backgroundColor: color.charcoal, color: color.footerText }}>
+      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: 'clamp(3.5rem, 6vw, 5rem) clamp(1.25rem, 4vw, 2rem) 2.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))', gap: '3rem' }}>
+          <div>
+            <p style={{ fontFamily: font.serif, fontSize: '1.4rem', fontWeight: 500, color: color.ivory, margin: '0 0 6px' }}>{site.name}</p>
+            <p style={{ fontFamily: font.sans, fontSize: '0.75rem', fontWeight: 600, color: color.sageOnDark, letterSpacing: '0.12em', textTransform: 'uppercase', margin: '0 0 1.25rem' }}>
+              Adult Mental Health IOP
+            </p>
+            <address style={{ fontStyle: 'normal', fontFamily: font.sans, fontSize: '0.9rem', lineHeight: 1.7, color: color.footerText }}>
+              {addressLine1}
+              <br />
+              {addressLine2}
+              <br />
+              Phone: <PhoneLink phone={site.phone} className="footer-link" />
+              <br />
+              Email: <EmailLink email={site.email} className="footer-link" />
+            </address>
+            <p style={{ ...small, marginTop: '1rem' }}>
+              Hours:{' '}
+              {site.hours.map((h) => (
+                <Fact key={h} value={h} />
+              ))}
             </p>
           </div>
-
-          {/* Contact */}
+          <Column title="Program">
+            <LinkList links={programLinks} />
+          </Column>
+          <Column title="Information">
+            <LinkList links={infoLinks} />
+          </Column>
           <div>
-            <div
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: '0.68rem',
-                fontWeight: 500,
-                color: '#7C8C7A',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                marginBottom: '1.25rem',
-              }}
-            >
-              Contact
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                <MapPin size={14} strokeWidth={1.5} style={{ color: '#7C8C7A', marginTop: '3px', flexShrink: 0 }} />
-                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.82rem', lineHeight: 1.6, color: '#9A9088' }}>
-                  Fairfax County & Prince William County<br />Northern Virginia
-                </div>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Phone size={14} strokeWidth={1.5} style={{ color: '#7C8C7A', flexShrink: 0 }} />
-                <a
-                  href="tel:+17035550100"
-                  style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.82rem', color: '#9A9088', textDecoration: 'none' }}
-                >
-                  (703) 555-0100
-                </a>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Mail size={14} strokeWidth={1.5} style={{ color: '#7C8C7A', flexShrink: 0 }} />
-                <a
-                  href="mailto:intake@gracepathwellness.com"
-                  style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.82rem', color: '#9A9088', textDecoration: 'none' }}
-                >
-                  intake@gracepathwellness.com
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Programs */}
-          <div>
-            <div
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: '0.68rem',
-                fontWeight: 500,
-                color: '#7C8C7A',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                marginBottom: '1.25rem',
-              }}
-            >
-              Programs
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {[
-                { label: 'Intensive Outpatient (IOP)', href: '/iop' },
-                { label: 'Outpatient Therapy', href: '/outpatient' },
-                { label: 'Admissions', href: '/admissions' },
-                { label: 'Referral Partners', href: '/referral' },
-                { label: 'Insurance Verification', href: '/admissions' },
-              ].map((item) => (
-                <Link
-                  key={item.href + item.label}
-                  to={item.href}
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: '0.82rem',
-                    color: '#9A9088',
-                    textDecoration: 'none',
-                    transition: 'color 0.15s',
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#C8C0B8')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#9A9088')}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Information */}
-          <div>
-            <div
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: '0.68rem',
-                fontWeight: 500,
-                color: '#7C8C7A',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                marginBottom: '1.25rem',
-              }}
-            >
-              Information
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {[
-                { label: 'About Us', href: '/about' },
-                { label: 'Contact', href: '/contact' },
-                { label: 'Patient Portal', href: '/portal' },
-                { label: 'Style Guide', href: '/style-guide' },
-                { label: 'Privacy Policy', href: '/contact' },
-                { label: 'Notice of Privacy Practices', href: '/contact' },
-              ].map((item) => (
-                <Link
-                  key={item.href + item.label}
-                  to={item.href}
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: '0.82rem',
-                    color: '#9A9088',
-                    textDecoration: 'none',
-                    transition: 'color 0.15s',
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#C8C0B8')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#9A9088')}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
+            <CrisisResources dark headingLevel="h2" heading="Crisis help, 24 hours" />
           </div>
         </div>
       </div>
 
-      {/* HIPAA / Compliance Bar */}
-      <div
-        style={{
-          borderTop: '1px solid rgba(255,255,255,0.07)',
-          padding: '1.5rem 2rem',
-          maxWidth: '1280px',
-          margin: '0 auto',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '1rem',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Shield size={13} strokeWidth={1.5} style={{ color: '#7C8C7A' }} />
-            <span
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: '0.72rem',
-                color: '#666058',
-                letterSpacing: '0.04em',
-              }}
-            >
-              HIPAA Compliant · Licensed by Virginia DBHDS · All communications are confidential
-            </span>
-          </div>
-          <span
-            style={{
-              fontFamily: "'Inter', sans-serif",
-              fontSize: '0.72rem',
-              color: '#555',
-            }}
-          >
-            © 2026 Grace Path Wellness Center. All rights reserved.
-          </span>
+      <div style={{ borderTop: '1px solid rgba(255,255,255,0.12)' }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '1.5rem clamp(1.25rem, 4vw, 2rem)', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          <p style={small}>{licenseFooterLine()}</p>
+          <p style={small}>
+            We protect your health information as required by HIPAA. Read our{' '}
+            <Link to="/privacy-notice" className="footer-link">
+              Notice of Privacy Practices
+            </Link>
+            .
+          </p>
+          <p style={small}>
+            {site.shortName} complies with applicable federal civil rights laws and does not discriminate. Free language help and free aids are available.{' '}
+            <Link to="/nondiscrimination" className="footer-link">
+              Nondiscrimination notice and language help
+            </Link>
+            . <span lang="es">Ayuda gratuita con el idioma disponible.</span>
+          </p>
+          <p style={small}>
+            © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

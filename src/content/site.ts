@@ -152,6 +152,10 @@ export const site = {
   },
   /** Effective date printed on the Notice of Privacy Practices. */
   privacyNoticeEffectiveDate: 'TODO: effective date',
+  /** "Last updated" date shown on the accessibility, rights and website privacy pages. */
+  policiesLastUpdated: 'December 9, 2026',
+  /** Name of the form service that receives Contact form messages (named in the website privacy policy). */
+  formServiceName: 'TODO: form service provider name',
 
   // ── Crisis resources (shown site-wide; these are real, public numbers) ───
   crisis: {
