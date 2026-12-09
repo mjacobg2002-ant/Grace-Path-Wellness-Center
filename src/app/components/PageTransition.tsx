@@ -1,18 +1,16 @@
-import { motion } from 'motion/react';
-import { type ReactNode } from 'react';
+/**
+ * Short fade when moving between pages in the browser. The first page load is
+ * never animated (it would delay Largest Contentful Paint), and the fade is
+ * CSS-only inside @media (prefers-reduced-motion: no-preference).
+ */
+import { useEffect, useState, type ReactNode } from 'react';
 
-interface PageTransitionProps {
-  children: ReactNode;
-}
+let hasNavigated = false;
 
-export function PageTransition({ children }: PageTransitionProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+export function PageTransition({ children }: { children: ReactNode }) {
+  const [animate] = useState(() => hasNavigated);
+  useEffect(() => {
+    hasNavigated = true;
+  }, []);
+  return <div className={animate ? 'page-fade' : undefined}>{children}</div>;
 }
